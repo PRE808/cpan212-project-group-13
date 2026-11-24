@@ -1,4 +1,5 @@
-﻿import { z } from "zod";
+
+import { z } from "zod";
 
 const goalFields = {
   name: z.string().trim().min(1, "Name is required"),

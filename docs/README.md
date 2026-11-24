@@ -215,3 +215,14 @@ Added form validation and user notifications.
 Repository
 
 GitHub: https://github.com/pre808/cpan212-project-group-13
+
+M4 - MongoDB Persistence
+
+Connected the Express API to MongoDB using Mongoose.
+Created Book and Goal models with validation.
+Updated the book and goal endpoints to use MongoDB.
+Added a relationship between books and reading goals.
+Added search, filtering, sorting and pagination to the books collection.
+Created a seed script with sample books and reading goals.
+Updated the frontend to support the book list features.
+Tested the API endpoints and database connection.
