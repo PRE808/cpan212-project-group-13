@@ -1,4 +1,4 @@
-# BookTrack – Personal Book Collection Tracker
+﻿# BookTrack â€“ Personal Book Collection Tracker
 
 **Group 13**
 
@@ -47,43 +47,43 @@ The application uses a Next.js frontend connected to an Express REST API, with M
 
 ```text
 cpan212-project-group-13/
-│
-├── api/
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── validators/
-│   │   └── server.js
-│   ├── .env.example
-│   ├── package.json
-│   └── README.md
-│
-├── web/
-│   ├── app/
-│   │   ├── books/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── login/
-│   │   ├── register/
-│   │   ├── globals.css
-│   │   ├── layout.js
-│   │   └── page.js
-│   ├── public/
-│   ├── .env.example
-│   ├── package.json
-│   └── README.md
-│
-├── docs/
-│   ├── api/
-│   ├── proposal.md
-│   └── wireframes/
-│
-├── wireframes/
-├── CONTRIBUTIONS.md
-├── .gitignore
-└── README.md
+â”‚
+â”œâ”€â”€ api/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ controllers/
+â”‚   â”‚   â”œâ”€â”€ middleware/
+â”‚   â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â”œâ”€â”€ routes/
+â”‚   â”‚   â”œâ”€â”€ validators/
+â”‚   â”‚   â””â”€â”€ server.js
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ README.md
+â”‚
+â”œâ”€â”€ web/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ books/
+â”‚   â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”œâ”€â”€ context/
+â”‚   â”‚   â”œâ”€â”€ login/
+â”‚   â”‚   â”œâ”€â”€ register/
+â”‚   â”‚   â”œâ”€â”€ globals.css
+â”‚   â”‚   â”œâ”€â”€ layout.js
+â”‚   â”‚   â””â”€â”€ page.js
+â”‚   â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ README.md
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ api/
+â”‚   â”œâ”€â”€ proposal.md
+â”‚   â””â”€â”€ wireframes/
+â”‚
+â”œâ”€â”€ wireframes/
+â”œâ”€â”€ CONTRIBUTIONS.md
+â”œâ”€â”€ .gitignore
+â””â”€â”€ README.md
 ```
 
 ## Main Features
@@ -315,14 +315,14 @@ The following functionality should be tested:
 
 ## Project Milestones
 
-### M1 – Proposal and API Design
+### M1 â€“ Proposal and API Design
 
 - Developed the BookTrack project proposal.
 - Identified the main application features.
 - Designed the data models and API endpoints.
 - Created wireframes for the main application pages.
 
-### M2 – Express REST API
+### M2 â€“ Express REST API
 
 - Developed the Express backend.
 - Implemented REST API endpoints for book management.
@@ -330,7 +330,7 @@ The following functionality should be tested:
 - Integrated the Open Library API.
 - Implemented external API caching and timeout handling.
 
-### M3 – Next.js Frontend
+### M3 â€“ Next.js Frontend
 
 - Developed the frontend using Next.js 16 and React.
 - Created the homepage and book collection interface.
@@ -340,7 +340,7 @@ The following functionality should be tested:
 - Added loading, empty, and error states.
 - Added form validation and user notifications.
 
-### M4 – MongoDB Persistence
+### M4 â€“ MongoDB Persistence
 
 - Connected the Express API to MongoDB using Mongoose.
 - Created Book and Goal models with validation.
@@ -351,7 +351,7 @@ The following functionality should be tested:
 - Updated the frontend to support the book list features.
 - Tested the API endpoints and database connection.
 
-### M5 – Authentication and Security
+### M5 â€“ Authentication and Security
 
 - Created the User model with unique email addresses and password hashing using bcrypt.
 - Implemented user registration, login, logout, and current-user endpoints.
@@ -372,3 +372,20 @@ GitHub: https://github.com/pre808/cpan212-project-group-13
 For additional API setup information, see `api/README.md`.
 
 
+Connected the Express API to MongoDB using Mongoose.
+Created Book and Goal models with validation.
+Updated the book and goal endpoints to use MongoDB.
+Added a relationship between books and reading goals.
+Added search, filtering, sorting and pagination to the books collection.
+Created a seed script with sample books and reading goals.
+Updated the frontend to support the book list features.
+Tested the API endpoints and database connection.
+
+M5 - Authentication and Security
+
+Implemented user registration, login, logout, and current-user endpoints.
+Added bcrypt password hashing and MongoDB-backed sessions.
+Protected book and goal write operations with authentication and ownership checks.
+Added Helmet security headers and authentication rate limiting.
+Created frontend login and registration pages.
+Tested authentication and ownership protections for books and goals.

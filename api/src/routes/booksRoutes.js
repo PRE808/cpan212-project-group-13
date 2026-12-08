@@ -7,17 +7,20 @@ import {
   deleteBook
 } from "../controllers/booksController.js";
 import { searchBooks } from "../controllers/externalApiController.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 const router = Router();
 
-// Search Open Library — keep this before /:id
+// Public Open Library search
 router.get("/search", searchBooks);
 
-// Books CRUD routes
+// Read routes
 router.get("/", getAllBooks);
 router.get("/:id", getBookById);
-router.post("/", createBook);
-router.patch("/:id", updateBook);
-router.delete("/:id", deleteBook);
+
+// Protected CRUD routes
+router.post("/", requireAuth, createBook);
+router.patch("/:id", requireAuth, updateBook);
+router.delete("/:id", requireAuth, deleteBook);
 
 export default router;

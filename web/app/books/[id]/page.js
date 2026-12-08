@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { notFound } from "next/navigation";
-import DeleteBookButton from "../../components/DeleteBookButton";
+import BookActions from "../../components/BookActions";
 
 async function getBook(id) {
   let response;
@@ -59,18 +59,10 @@ export default async function BookDetail({ params }) {
           </p>
         </div>
 
-        <div className="detail-actions">
-          <Link
-            href={`/books/${book.id}/edit`}
-            className="primary-button"
-          >
-            Edit Book
-          </Link>
-
-          <DeleteBookButton id={book.id} />
-        </div>
+        <BookActions bookId={book.id} ownerId={book.userId} />
       </section>
     </main>
   );
 }
+
 

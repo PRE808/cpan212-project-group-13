@@ -2,6 +2,7 @@
 import "./globals.css";
 import { BookProvider } from "./context/BookContext";
 import Notification from "./components/Notification";
+import HeaderAuth from "./components/HeaderAuth";
 
 export const metadata = {
   title: "BookTrack | Your Reading Collection",
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
               <Link href="/">My Books</Link>
               <Link href="/books/new">Add Book</Link>
               <Link href="/books/search">Discover</Link>
+              <HeaderAuth />
             </nav>
           </header>
 

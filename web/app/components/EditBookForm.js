@@ -34,7 +34,6 @@ export default function EditBookForm({ id }) {
           rating: book.rating ?? "",
           publishedYear: book.publishedYear ?? "",
           notes: book.notes || "",
-          userId: book.userId || "demo-user",
         });
       } catch {
         setServerError("Unable to connect to BookTrack API.");
@@ -220,3 +219,4 @@ export default function EditBookForm({ id }) {
     </main>
   );
 }
+

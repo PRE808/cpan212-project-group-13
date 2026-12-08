@@ -26,9 +26,21 @@ function formatGoal(goal) {
   return { ...data, id: data._id?.toString() };
 }
 
+function isOwnerOrAdmin(goal, user) {
+  return (
+    String(goal.userId) === user._id.toString() ||
+    user.role === "admin"
+  );
+}
+
+const ownerBooks = {
+  path: "books",
+  match: (goal) => ({ userId: goal.userId })
+};
+
 export async function getAllGoals(req, res, next) {
   try {
-    const goals = await Goal.find().populate("books");
+    const goals = await Goal.find().populate(ownerBooks);
     res.status(200).json(goals.map(formatGoal));
   } catch (error) {
     next(error);
@@ -45,7 +57,7 @@ export async function getGoalById(req, res, next) {
       });
     }
 
-    const goal = await Goal.findById(req.params.id).populate("books");
+    const goal = await Goal.findById(req.params.id).populate(ownerBooks);
 
     if (!goal) {
       return next({
@@ -73,7 +85,11 @@ export async function createGoal(req, res, next) {
       });
     }
 
-    const goal = await Goal.create(result.data);
+    const goal = await Goal.create({
+      ...result.data,
+      userId: req.user._id.toString()
+    });
+
     res.status(201).json(formatGoal(goal));
   } catch (error) {
     next(error);
@@ -100,11 +116,7 @@ export async function updateGoal(req, res, next) {
       });
     }
 
-    const goal = await Goal.findByIdAndUpdate(
-      req.params.id,
-      result.data,
-      { returnDocument: "after", runValidators: true }
-    );
+    const goal = await Goal.findById(req.params.id);
 
     if (!goal) {
       return next({
@@ -113,6 +125,16 @@ export async function updateGoal(req, res, next) {
         details: { id: req.params.id }
       });
     }
+
+    if (!isOwnerOrAdmin(goal, req.user)) {
+      return next({
+        status: 403,
+        message: "You do not have permission to update this goal."
+      });
+    }
+
+    Object.assign(goal, result.data);
+    await goal.save();
 
     res.status(200).json(formatGoal(goal));
   } catch (error) {
@@ -130,7 +152,7 @@ export async function deleteGoal(req, res, next) {
       });
     }
 
-    const goal = await Goal.findByIdAndDelete(req.params.id);
+    const goal = await Goal.findById(req.params.id);
 
     if (!goal) {
       return next({
@@ -140,6 +162,14 @@ export async function deleteGoal(req, res, next) {
       });
     }
 
+    if (!isOwnerOrAdmin(goal, req.user)) {
+      return next({
+        status: 403,
+        message: "You do not have permission to delete this goal."
+      });
+    }
+
+    await goal.deleteOne();
     res.status(204).end();
   } catch (error) {
     next(error);

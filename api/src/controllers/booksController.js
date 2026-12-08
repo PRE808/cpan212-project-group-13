@@ -26,6 +26,13 @@ function formatBook(book) {
   return { ...data, id: data._id?.toString() };
 }
 
+function isOwnerOrAdmin(book, user) {
+  return (
+    String(book.userId) === user._id.toString() ||
+    user.role === "admin"
+  );
+}
+
 export async function getAllBooks(req, res, next) {
   try {
     const page = Number.parseInt(req.query.page ?? "1", 10);
@@ -108,13 +115,21 @@ export async function getAllBooks(req, res, next) {
 export async function getBookById(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
-      return next({ status: 404, message: "Book not found", details: { id: req.params.id } });
+      return next({
+        status: 404,
+        message: "Book not found",
+        details: { id: req.params.id }
+      });
     }
 
     const book = await Book.findById(req.params.id).populate("goal");
 
     if (!book) {
-      return next({ status: 404, message: "Book not found", details: { id: req.params.id } });
+      return next({
+        status: 404,
+        message: "Book not found",
+        details: { id: req.params.id }
+      });
     }
 
     res.status(200).json(formatBook(book));
@@ -126,11 +141,20 @@ export async function getBookById(req, res, next) {
 export async function createBook(req, res, next) {
   try {
     const result = validateBody(createBookSchema, req.body);
+
     if (!result.valid) {
-      return next({ status: 400, message: "Invalid book data", details: result.errors });
+      return next({
+        status: 400,
+        message: "Invalid book data",
+        details: result.errors
+      });
     }
 
-    const book = await Book.create(result.data);
+    const book = await Book.create({
+      ...result.data,
+      userId: req.user._id.toString()
+    });
+
     res.status(201).json(formatBook(book));
   } catch (error) {
     next(error);
@@ -140,23 +164,43 @@ export async function createBook(req, res, next) {
 export async function updateBook(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
-      return next({ status: 404, message: "Book not found", details: { id: req.params.id } });
+      return next({
+        status: 404,
+        message: "Book not found",
+        details: { id: req.params.id }
+      });
     }
 
     const result = validateBody(updateBookSchema, req.body);
+
     if (!result.valid) {
-      return next({ status: 400, message: "Invalid book data", details: result.errors });
+      return next({
+        status: 400,
+        message: "Invalid book data",
+        details: result.errors
+      });
     }
 
-    const book = await Book.findByIdAndUpdate(
-      req.params.id,
-      result.data,
-      { returnDocument: "after", runValidators: true }
-    ).populate("goal");
+    const book = await Book.findById(req.params.id);
 
     if (!book) {
-      return next({ status: 404, message: "Book not found", details: { id: req.params.id } });
+      return next({
+        status: 404,
+        message: "Book not found",
+        details: { id: req.params.id }
+      });
     }
+
+    if (!isOwnerOrAdmin(book, req.user)) {
+      return next({
+        status: 403,
+        message: "You do not have permission to update this book."
+      });
+    }
+
+    Object.assign(book, result.data);
+    await book.save();
+    await book.populate("goal");
 
     res.status(200).json(formatBook(book));
   } catch (error) {
@@ -167,15 +211,31 @@ export async function updateBook(req, res, next) {
 export async function deleteBook(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
-      return next({ status: 404, message: "Book not found", details: { id: req.params.id } });
+      return next({
+        status: 404,
+        message: "Book not found",
+        details: { id: req.params.id }
+      });
     }
 
-    const book = await Book.findByIdAndDelete(req.params.id);
+    const book = await Book.findById(req.params.id);
 
     if (!book) {
-      return next({ status: 404, message: "Book not found", details: { id: req.params.id } });
+      return next({
+        status: 404,
+        message: "Book not found",
+        details: { id: req.params.id }
+      });
     }
 
+    if (!isOwnerOrAdmin(book, req.user)) {
+      return next({
+        status: 403,
+        message: "You do not have permission to delete this book."
+      });
+    }
+
+    await book.deleteOne();
     res.status(204).end();
   } catch (error) {
     next(error);

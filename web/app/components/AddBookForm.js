@@ -16,7 +16,6 @@ export default function AddBookForm() {
     rating: "",
     publishedYear: "",
     notes: "",
-    userId: "demo-user",
   });
 
   const [errors, setErrors] = useState({});
@@ -194,6 +193,7 @@ export default function AddBookForm() {
     </main>
   );
 }
+
 
 
 

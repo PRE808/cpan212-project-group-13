@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 const goalFields = {
@@ -6,7 +5,6 @@ const goalFields = {
   targetBooks: z.number().int().min(1, "Target must be at least 1"),
   year: z.number().int().min(1, "Year is required"),
   description: z.string().optional(),
-  userId: z.string().trim().min(1, "User ID is required")
 };
 
 export const createGoalSchema = z.object(goalFields);

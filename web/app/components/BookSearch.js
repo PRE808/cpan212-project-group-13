@@ -56,7 +56,6 @@ export default function BookSearch() {
       author: book.author_name?.[0] || "Unknown",
       status: "want-to-read",
       publishedYear: book.first_publish_year || undefined,
-      userId: "demo-user",
     };
 
     try {
@@ -132,4 +131,5 @@ export default function BookSearch() {
     </main>
   );
 }
+
 

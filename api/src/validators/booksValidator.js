@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 const bookFields = {
@@ -11,7 +10,6 @@ const bookFields = {
   rating: z.number().min(1).max(5).optional(),
   notes: z.string().optional(),
   publishedYear: z.number().int().min(1).optional(),
-  userId: z.string().trim().min(1, "User ID is required")
 };
 
 export const createBookSchema = z.object(bookFields);
