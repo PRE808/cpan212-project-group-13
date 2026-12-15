@@ -1,10 +1,18 @@
-﻿# BookTrack â€“ Personal Book Collection Tracker
+# BookTrack – Personal Book Collection Tracker
 
 **Group 13**
 
-BookTrack is a full-stack web application that helps readers organize and manage their personal book collections. Users can add books, track their reading progress, rate books, write personal notes, and organize their reading goals.
+BookTrack is a full-stack web application that helps readers organize and manage their personal book collections. Users can add books, track reading progress, rate books, write personal notes, and organize reading goals.
 
 The application uses a Next.js frontend connected to an Express REST API, with MongoDB for persistent data storage.
+
+## Live Application
+
+- **Live Website:** https://booktrack-1l58w5u38-pre808s-projects.vercel.app/
+- **Backend API:** https://booktrack-api-p6jr.onrender.com
+- **GitHub Repository:** https://github.com/PRE808/cpan212-project-group-13
+
+The frontend is deployed on Vercel, and the Express backend is deployed on Render. The Render free instance may take additional time to respond after periods of inactivity.
 
 ## Group Members
 
@@ -18,6 +26,7 @@ The application uses a Next.js frontend connected to an Express REST API, with M
 - JavaScript
 - HTML and CSS
 - Next.js App Router
+- React Context for shared state
 
 **Backend**
 - Node.js
@@ -38,61 +47,19 @@ The application uses a Next.js frontend connected to an Express REST API, with M
 **External API**
 - Open Library Book Search API
 
-**Development Tools**
+**Deployment and Development Tools**
+- Vercel
+- Render
 - Visual Studio Code
 - PowerShell
 - Git and GitHub
 
-## Project Structure
-
-```text
-cpan212-project-group-13/
-â”‚
-â”œâ”€â”€ api/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ controllers/
-â”‚   â”‚   â”œâ”€â”€ middleware/
-â”‚   â”‚   â”œâ”€â”€ models/
-â”‚   â”‚   â”œâ”€â”€ routes/
-â”‚   â”‚   â”œâ”€â”€ validators/
-â”‚   â”‚   â””â”€â”€ server.js
-â”‚   â”œâ”€â”€ .env.example
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ README.md
-â”‚
-â”œâ”€â”€ web/
-â”‚   â”œâ”€â”€ app/
-â”‚   â”‚   â”œâ”€â”€ books/
-â”‚   â”‚   â”œâ”€â”€ components/
-â”‚   â”‚   â”œâ”€â”€ context/
-â”‚   â”‚   â”œâ”€â”€ login/
-â”‚   â”‚   â”œâ”€â”€ register/
-â”‚   â”‚   â”œâ”€â”€ globals.css
-â”‚   â”‚   â”œâ”€â”€ layout.js
-â”‚   â”‚   â””â”€â”€ page.js
-â”‚   â”œâ”€â”€ public/
-â”‚   â”œâ”€â”€ .env.example
-â”‚   â”œâ”€â”€ package.json
-â”‚   â””â”€â”€ README.md
-â”‚
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ api/
-â”‚   â”œâ”€â”€ proposal.md
-â”‚   â””â”€â”€ wireframes/
-â”‚
-â”œâ”€â”€ wireframes/
-â”œâ”€â”€ CONTRIBUTIONS.md
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
-```
-
 ## Main Features
 
-- View a collection of books.
+- View and manage a personal book collection.
 - Add new books to the collection.
 - View individual book details.
-- Edit existing books.
-- Delete books.
+- Edit and delete existing books.
 - Track reading progress using three statuses:
   - Want to Read
   - Currently Reading
@@ -101,12 +68,22 @@ cpan212-project-group-13/
 - Search for book information using the Open Library API.
 - Create and manage reading goals.
 - Search, filter, sort, and paginate the book collection.
-- Register and sign in using an account.
-- Secure book and goal operations using authentication and ownership checks.
+- Register, log in, and log out.
+- Protect book and goal operations using authentication and ownership checks.
+- Display loading, empty, and error states.
+- Validate forms and display user notifications.
+
+## Extra Feature: Open Library Book Search
+
+BookTrack integrates the Open Library Book Search API to allow users to discover book information.
+
+The Express backend handles requests to the external Open Library API and returns the search results to the frontend. Search results can include book titles, authors, and publication years.
+
+This feature makes it easier for users to find book information instead of entering every detail manually.
+
+Open Library API documentation: https://openlibrary.org/dev/docs/api/search
 
 ## Frontend Pages
-
-The Next.js frontend includes the following pages:
 
 | Page | Description |
 |---|---|
@@ -118,26 +95,26 @@ The Next.js frontend includes the following pages:
 | Login (`/login`) | Allows existing users to sign in |
 | Register (`/register`) | Allows new users to create an account |
 
-## External API
+## Application Screenshots
 
-BookTrack uses the Open Library Book Search API to search for book information.
+### Homepage and Book Collection
 
-Documentation: https://openlibrary.org/dev/docs/api/search
+![BookTrack Homepage](docs/screenshots/homepage.png)
 
-The API does not require an API key.
+### Book Details Page
 
-Search results can provide information such as:
-- Book titles
-- Authors
-- Publication years
+![Book Details](docs/screenshots/book-details.png)
 
-The Express backend handles requests to the external API, and the frontend displays the results through the backend endpoint.
+### Book Search Page
+
+![Book Search](docs/screenshots/book-search.png)
 
 ## Database
 
 BookTrack uses MongoDB with Mongoose to store application data.
 
 The database includes:
+
 - **Books:** Stores book information, reading status, ratings, notes, and ownership.
 - **Goals:** Stores reading goals and their associated information.
 - **Users:** Stores account information, including unique email addresses and securely hashed passwords.
@@ -169,22 +146,24 @@ BookTrack includes user authentication and authorization to protect user account
 - Session cookies use secure settings in production.
 - Request validation and centralized error handling.
 
-**Authentication API endpoints**
+## API Integration
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new account |
-| POST | `/api/auth/login` | Sign in |
-| POST | `/api/auth/logout` | Sign out |
-| GET | `/api/auth/me` | Retrieve the currently authenticated user |
+The frontend communicates with the Express backend using HTTP requests.
 
-**Authorization responses**
-- HTTP 401 Unauthorized: The user is not authenticated.
-- HTTP 403 Forbidden: The authenticated user does not own the requested record and is not an administrator.
+The application uses:
+- GET requests to retrieve books and goals.
+- POST requests to create books, goals, and user accounts.
+- PATCH requests to update books and goals.
+- DELETE requests to remove books and goals.
 
-## Installation and Setup
+Authentication endpoints handle registration, login, logout, and current-user information.
 
-Requirements:
+The Next.js configuration uses API rewrites to forward browser requests through `/api/` to the Express backend. The frontend does not communicate directly with the Open Library API.
+
+## Running the Project Locally
+
+### Requirements
+
 - Node.js 24 or later
 - npm
 - MongoDB database
@@ -192,13 +171,13 @@ Requirements:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/pre808/cpan212-project-group-13.git
+git clone https://github.com/PRE808/cpan212-project-group-13.git
 cd cpan212-project-group-13
 ```
 
 ### 2. Start the Express Backend
 
-Open a terminal and navigate to the API folder:
+Navigate to the API folder:
 
 ```bash
 cd api
@@ -211,7 +190,7 @@ Create your environment file:
 Copy-Item .env.example .env
 ```
 
-Configure the following environment variables in `api/.env`:
+Configure the following variables in `api/.env`:
 
 ```env
 PORT=4000
@@ -230,7 +209,7 @@ npm run dev
 
 The Express API runs at:
 
-http://localhost:4000
+`http://localhost:4000`
 
 ### 3. Start the Next.js Frontend
 
@@ -253,7 +232,7 @@ Configure the frontend API URL if required by the environment configuration:
 API_URL=http://localhost:4000
 ```
 
-Start the Next.js development server:
+Start the frontend:
 
 ```bash
 npm run dev
@@ -261,68 +240,20 @@ npm run dev
 
 The frontend runs at:
 
-http://localhost:3000
+`http://localhost:3000`
 
 Make sure both the backend and frontend are running at the same time.
 
-## API Integration
-
-The frontend communicates with the Express backend using HTTP requests.
-
-The application uses:
-- GET requests to retrieve books and goals.
-- POST requests to create books, goals, and user accounts.
-- PATCH requests to update books and goals.
-- DELETE requests to remove books and goals.
-
-Authentication endpoints handle registration, login, logout, and current-user information.
-
-The Next.js configuration uses API rewrites to forward browser requests through `/api/` to the Express backend.
-
-The frontend does not communicate directly with the Open Library API.
-
-## Testing
-
-The following functionality should be tested:
-
-**Book management**
-1. Open the homepage and confirm that the book collection loads.
-2. Add a new book using the form.
-3. Confirm that the new book appears in the collection.
-4. Open an individual book's details page.
-5. Edit an existing book and confirm the changes.
-6. Delete a book and confirm it is removed.
-7. Search for book information using the Open Library feature.
-
-**Authentication**
-1. Register a new user account.
-2. Sign in using the registered account.
-3. Confirm that the signed-in user appears in the navigation header.
-4. Sign out and verify that the session ends.
-5. Verify that unauthenticated write requests return HTTP 401.
-
-**Authorization and ownership**
-1. Create a book or goal using User A.
-2. Sign in as User B.
-3. Attempt to edit or delete User A's record.
-4. Verify that the API returns HTTP 403.
-5. Verify that User A can still edit and delete their own records.
-
-**Validation and error handling**
-- Test form validation by submitting invalid or missing information.
-- Verify that the frontend displays appropriate error messages when the API is unavailable.
-- Verify that authentication rate limiting is applied to registration and login.
-
 ## Project Milestones
 
-### M1 â€“ Proposal and API Design
+### M1 – Proposal and API Design
 
 - Developed the BookTrack project proposal.
 - Identified the main application features.
 - Designed the data models and API endpoints.
 - Created wireframes for the main application pages.
 
-### M2 â€“ Express REST API
+### M2 – Express REST API
 
 - Developed the Express backend.
 - Implemented REST API endpoints for book management.
@@ -330,28 +261,29 @@ The following functionality should be tested:
 - Integrated the Open Library API.
 - Implemented external API caching and timeout handling.
 
-### M3 â€“ Next.js Frontend
+### M3 – Next.js Frontend
 
 - Developed the frontend using Next.js 16 and React.
 - Created the homepage and book collection interface.
 - Implemented book creation, details, editing, and search pages.
-- Connected the frontend to the existing Express backend.
+- Connected the frontend to the Express backend.
 - Implemented shared React Context state.
 - Added loading, empty, and error states.
 - Added form validation and user notifications.
+- Added frontend setup and README documentation.
 
-### M4 â€“ MongoDB Persistence
+### M4 – MongoDB Persistence
 
 - Connected the Express API to MongoDB using Mongoose.
 - Created Book and Goal models with validation.
-- Updated the book and goal endpoints to use MongoDB.
+- Updated book and goal endpoints to use MongoDB.
 - Added a relationship between books and reading goals.
 - Added search, filtering, sorting, and pagination to the books collection.
 - Created a seed script with sample books and reading goals.
 - Updated the frontend to support the book list features.
 - Tested the API endpoints and database connection.
 
-### M5 â€“ Authentication and Security
+### M5 – Authentication and Security
 
 - Created the User model with unique email addresses and password hashing using bcrypt.
 - Implemented user registration, login, logout, and current-user endpoints.
@@ -365,27 +297,19 @@ The following functionality should be tested:
 - Added authentication status and sign-out functionality to the navigation header.
 - Tested authentication, unauthorized access, and ownership protections for books and goals.
 
-## Repository
+### M6 – Deployment and Documentation
 
-GitHub: https://github.com/pre808/cpan212-project-group-13
+- Deployed the Next.js frontend using Vercel.
+- Deployed the Express API using Render.
+- Configured the frontend to communicate with the deployed backend.
+- Added live deployment links to the project documentation.
+- Prepared project documentation and application screenshots for submission.
 
-For additional API setup information, see `api/README.md`.
+## Repository and Documentation
+
+- **GitHub Repository:** https://github.com/PRE808/cpan212-project-group-13
+- **Project Documentation:** [docs/README.md](docs/README.md)
+- **API Documentation:** [api/README.md](api/README.md)
+- **Contributions:** [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 
 
-Connected the Express API to MongoDB using Mongoose.
-Created Book and Goal models with validation.
-Updated the book and goal endpoints to use MongoDB.
-Added a relationship between books and reading goals.
-Added search, filtering, sorting and pagination to the books collection.
-Created a seed script with sample books and reading goals.
-Updated the frontend to support the book list features.
-Tested the API endpoints and database connection.
-
-M5 - Authentication and Security
-
-Implemented user registration, login, logout, and current-user endpoints.
-Added bcrypt password hashing and MongoDB-backed sessions.
-Protected book and goal write operations with authentication and ownership checks.
-Added Helmet security headers and authentication rate limiting.
-Created frontend login and registration pages.
-Tested authentication and ownership protections for books and goals.
