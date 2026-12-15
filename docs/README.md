@@ -1,4 +1,4 @@
-# BookTrack â€“ Personal Book Collection Tracker
+# BookTrack ÔÇô Personal Book Collection Tracker
 
 **Group 13**
 
@@ -8,7 +8,7 @@ The application uses a Next.js frontend connected to an Express REST API, with M
 
 ## Live Application
 
-- **Live Website:** https://booktrack-1l58w5u38-pre808s-projects.vercel.app/
+- **Live Website:** https://booktrack-bdqltg5ra-pre808s-projects.vercel.app/
 - **Backend API:** https://booktrack-api-p6jr.onrender.com
 - **GitHub Repository:** https://github.com/PRE808/cpan212-project-group-13
 
@@ -246,14 +246,14 @@ Make sure both the backend and frontend are running at the same time.
 
 ## Project Milestones
 
-### M1 â€“ Proposal and API Design
+### M1 ÔÇô Proposal and API Design
 
 - Developed the BookTrack project proposal.
 - Identified the main application features.
 - Designed the data models and API endpoints.
 - Created wireframes for the main application pages.
 
-### M2 â€“ Express REST API
+### M2 ÔÇô Express REST API
 
 - Developed the Express backend.
 - Implemented REST API endpoints for book management.
@@ -261,7 +261,7 @@ Make sure both the backend and frontend are running at the same time.
 - Integrated the Open Library API.
 - Implemented external API caching and timeout handling.
 
-### M3 â€“ Next.js Frontend
+### M3 ÔÇô Next.js Frontend
 
 - Developed the frontend using Next.js 16 and React.
 - Created the homepage and book collection interface.
@@ -272,7 +272,7 @@ Make sure both the backend and frontend are running at the same time.
 - Added form validation and user notifications.
 - Added frontend setup and README documentation.
 
-### M4 â€“ MongoDB Persistence
+### M4 ÔÇô MongoDB Persistence
 
 - Connected the Express API to MongoDB using Mongoose.
 - Created Book and Goal models with validation.
@@ -283,7 +283,7 @@ Make sure both the backend and frontend are running at the same time.
 - Updated the frontend to support the book list features.
 - Tested the API endpoints and database connection.
 
-### M5 â€“ Authentication and Security
+### M5 ÔÇô Authentication and Security
 
 - Created the User model with unique email addresses and password hashing using bcrypt.
 - Implemented user registration, login, logout, and current-user endpoints.
@@ -297,7 +297,7 @@ Make sure both the backend and frontend are running at the same time.
 - Added authentication status and sign-out functionality to the navigation header.
 - Tested authentication, unauthorized access, and ownership protections for books and goals.
 
-### M6 â€“ Deployment and Documentation
+### M6 ÔÇô Deployment and Documentation
 
 - Deployed the Next.js frontend using Vercel.
 - Deployed the Express API using Render.
