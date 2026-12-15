@@ -1,4 +1,6 @@
 ﻿/** @type {import('next').NextConfig} */
+const apiUrl = process.env.API_URL || "http://localhost:4000";
+
 const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -7,7 +9,7 @@ const nextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "http://localhost:4000/api/:path*",
+        destination: `${apiUrl}/api/:path*`,
       },
     ];
   },
