@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 export default async function Home({ searchParams }) {
   const params = await searchParams;
@@ -27,7 +27,7 @@ export default async function Home({ searchParams }) {
 
   try {
     const response = await fetch(
-      `http://localhost:4000/api/books?${query.toString()}`,
+      `${process.env.API_URL}/api/books?${query.toString()}`,
       { cache: "no-store" }
     );
 
